@@ -2,23 +2,19 @@
 Feature: Shop
 
   @Smoke
-  Scenario: Shop-default sorting funtionality
-    Given estoy en la URL http://practice.automationtesting.in
-    When hago click en el menu 'Comercio'
-    And Hago clic en el elemento Ordenar por popularidad en el menu desplegable de ordenacion predeterminada.
-    Then Ahora el usuario puede ver solo los productos populares
+  Scenario: Compra de productos
+    Given estoy en la URL https://www.saucedemo.com/
+    When ingreso el usuario standard_user en la caja de texto 'Username'
+    And ingreso la contraseña secret_sauce en la caja de texto 'Password'
+    And hago click en el boton 'Login' e ingreso al sitio web
+    And hago click en el boton 'Add to cart' de 2 productos diferentes
+    And hago click en el boton 'cart'
+    And se muestra el carrito de compras y hago click en el boton 'checkout'
+    And ingreso un nombre en la caja de texto 'First name', un apellido en la caja de texto 'Last name' y un codigo postal en la caja de texto 'Zip/Postal Code'
+    And hago click en el boton 'continue'
+    And se verifica los productos en la pagina 'Overview' y hago click en el boton 'Finish'
+    Then se verifica que la orden de compra fue realizada correctamente
 
 
-    @Smoke
-  Scenario: Shop-Product Categories Funcionality
-    Given estoy en la URL http://practice.automationtesting.in
-    When hago click en el menu 'Comercio'
-    And Hago click en cualquiera de los enlaces que se encuentran en 'Products Categories'
-    Then La pagina me muestra los productos de esa categoria en particular
 
-  @Smoke
-  Scenario: Shop-Sale Functionality
-    Given estoy en la URL http://practice.automationtesting.in
-    When hago click en el menu 'Comercio'
-    And hago click en el nombre del producto a la venta en oferta en la home page
-    Then la pagina me muestra el precio actual y el precio anterior de dicho producto
+
